@@ -1,270 +1,312 @@
-# NOVA MART — Modern Full-Stack E-Commerce MVP
+# 🛍️ NOVA MART — Modern Full-Stack E-Commerce Platform
 
-**NOVA MART** is a modern, minimal, full-stack E-Commerce web application tailored for the Indian market (`INR ₹`), built with React, TypeScript, Tailwind CSS, Express.js, SQLite, and Drizzle ORM.
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=28&pause=1000&color=14B8A6&center=true&vCenter=true&width=650&lines=Welcome+to+NOVA+MART;A+Modern+E-Commerce+Experience;Built+with+React+%2B+TypeScript+%2B+SQLite" alt="Typing SVG" />
+</p>
 
-The application implements a complete customer shopping journey—from browsing curated products, searching, filtering, and managing a persistent cart to validated Indian checkout, server-side price verification, atomic SQLite stock updates, and order confirmation retrieval.
+<p align="center">
+  A modern, responsive, and full-stack e-commerce application built for the Indian market.
+  <br />
+  Designed with clean architecture, secure order processing, and reliable database transactions.
+</p>
 
----
+<p align="center">
+  <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" />
+  <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white" />
+  <img src="https://img.shields.io/badge/Node.js-Backend-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" />
+  <img src="https://img.shields.io/badge/SQLite-Database-003B57?style=for-the-badge&logo=sqlite&logoColor=white" />
+</p>
 
-## Table of Contents
-
-- [Problem Statement & Objectives](#problem-statement--objectives)
-- [Key Features](#key-features)
-- [Technology Stack](#technology-stack)
-- [Architecture Overview](#architecture-overview)
-- [Folder Structure](#folder-structure)
-- [Database Schema](#database-schema)
-- [API Endpoints](#api-endpoints)
-- [Installation & Setup](#installation--setup)
-- [Running the Application](#running-the-application)
-- [Running Automated Tests](#running-automated-tests)
-- [Screenshots](#screenshots)
-- [Known Limitations & Future Enhancements](#known-limitations--future-enhancements)
-- [Additional Documentation](#additional-documentation)
-
----
-
-## Problem Statement & Objectives
-
-Many student e-commerce prototypes trust client-submitted prices, lack input validation, or mix database queries directly into UI/route handlers. **NOVA MART** solves these issues with a clean, production-aligned architecture:
-
-1. **Responsive Customer Experience**: Provide a clean, accessible storefront for desktop, tablet, and mobile devices.
-2. **Server-Side Financial Integrity**: Never trust product prices, shipping fees, or totals submitted by the frontend—always compute them from SQLite product records.
-3. **Atomic Persistence**: Store orders, relational line items, and stock decrements inside a single SQLite database transaction (`better-sqlite3` + Drizzle ORM).
-4. **Automated Quality Assurance**: Verify business rules, UI interactions, API contracts, and transaction rollbacks with Vitest, React Testing Library, and Supertest.
+<p align="center">
+  <img src="https://img.shields.io/badge/Frontend-Vite-646CFF?style=flat-square&logo=vite&logoColor=white" />
+  <img src="https://img.shields.io/badge/Styling-Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" />
+  <img src="https://img.shields.io/badge/ORM-Drizzle-C5F74F?style=flat-square" />
+  <img src="https://img.shields.io/badge/Testing-Vitest-6E9F18?style=flat-square&logo=vitest&logoColor=white" />
+</p>
 
 ---
 
-## Key Features
+## ✨ Overview
 
-- **Home Storefront**: Editorial hero banner, 5 category tiles, Featured Products, Trending Now, New Arrivals, and promotional shipping sections.
-- **Search, Filter & Sort**: URL-synced product search (`?search=`), category filter pills, price sorting (Low to High / High to Low), debounced search input, and empty/no-results states.
-- **Product Details**: Stock availability badges (`In Stock`, `Low Stock`, `Out of Stock`), quantity selector bounded by available stock, and related products.
-- **Shopping Cart**: Automatic item deduplication (incrementing quantity instead of duplicating rows), minimum quantity `>= 1`, `localStorage` persistence, and automatic shipping calculation (`₹79` below `₹999`, free at `₹999+`).
-- **Validated Indian Checkout**: Validates full name, email, 10-digit Indian mobile number (with or without `+91`), street address, city, Indian state/UT, and 6-digit PIN code; includes `Idempotency-Key` duplicate-submission protection and preserves the cart if an order fails.
-- **Order Confirmation**: Generates a unique Order ID (`NM-YYYY-XXXXXX`) and loads order details directly from SQLite via `GET /api/orders/:id` (survives page refreshes).
+**NOVA MART** is a full-stack e-commerce platform that provides a complete online shopping experience, from product discovery to order confirmation.
 
----
+Built using React, TypeScript, Express.js, SQLite, and Drizzle ORM, the application focuses on responsive design, secure backend operations, data integrity, and maintainable software architecture.
 
-## Technology Stack
+### 🎯 Project Highlights
 
-| Layer | Technologies |
-| --- | --- |
-| **Frontend** | React 19, TypeScript, Vite 8, Tailwind CSS v4, React Router v7, Lucide React |
-| **Backend** | Node.js, Express 5, TypeScript, `tsx`, `helmet`, `cors`, `express-validator`, `dotenv` |
-| **Database** | SQLite, `better-sqlite3`, Drizzle ORM, Drizzle Kit |
-| **Testing** | Vitest, React Testing Library, `@testing-library/user-event`, `jsdom`, Supertest |
-| **Code Quality** | `oxlint` (client), ESLint + `typescript-eslint` (server), TypeScript strict checks |
+- 🛒 Complete shopping experience with persistent cart management.
+- 🔍 Product search, category filtering, and sorting.
+- 📦 Real-time stock availability from the database.
+- 🔐 Server-side price verification and checkout validation.
+- ⚡ Atomic database transactions for order processing.
+- 📱 Responsive interface for desktop, tablet, and mobile.
+- 🧪 Automated frontend and backend testing.
 
 ---
 
-## Architecture Overview
+## 🚀 Key Features
+
+| Feature | Description |
+|---|---|
+| 🏠 Home Storefront | Modern landing page with featured products and categories |
+| 🔎 Product Discovery | Search, filter, and sort products |
+| 📄 Product Details | Product information, stock status, and quantity selection |
+| 🛒 Shopping Cart | Persistent cart using localStorage |
+| 💳 Checkout | Validated Indian customer and delivery details |
+| 📦 Order Management | Unique order ID and persisted order information |
+| 🛡️ Secure Pricing | Server calculates product prices and order totals |
+| 🔄 Stock Management | Transaction-based inventory updates |
+| 📱 Responsive UI | Desktop, tablet, and mobile support |
+
+---
+
+## 🧰 Tech Stack
+
+### Frontend
+<p>
+  <img src="https://skillicons.dev/icons?i=react,ts,vite,tailwind" />
+</p>
+
+- React 19
+- TypeScript
+- Vite
+- Tailwind CSS v4
+- React Router
+- Lucide React
+
+### Backend
+<p>
+  <img src="https://skillicons.dev/icons?i=nodejs,express" />
+</p>
+
+- Node.js
+- Express.js
+- TypeScript
+- REST API
+- Express Validator
+- Helmet & CORS
+
+### Database & ORM
+<p>
+  <img src="https://skillicons.dev/icons?i=sqlite" />
+</p>
+
+- SQLite
+- better-sqlite3
+- Drizzle ORM
+- Drizzle Kit
+
+### Testing & Development
+<p>
+  <img src="https://skillicons.dev/icons?i=git,github,vscode" />
+</p>
+
+- Vitest
+- React Testing Library
+- Supertest
+- ESLint / oxlint
+- Git & GitHub
+
+---
+
+## 🏗️ System Architecture
 
 ```text
-┌─────────────────────────────┐
-│   React Frontend (Vite)     │
-│  Pages · Components · Cart  │
-└──────────────┬──────────────┘
-               │ HTTP / JSON (/api proxy or VITE_API_BASE_URL)
-               ▼
-┌─────────────────────────────┐
-│   Express REST API Server   │
-│ Helmet · CORS · Validators  │
-│ Routes -> Controllers ->    │
-│ Services -> Error Handler   │
-└──────────────┬──────────────┘
-               │ Drizzle ORM (Type-Safe SQL + Transactions)
-               ▼
-┌─────────────────────────────┐
-│  SQLite (data/novamart.db)  │
-│ products · orders · items   │
-└─────────────────────────────┘
+                  ┌─────────────────────────┐
+                  │      React Frontend     │
+                  │                         │
+                  │  Pages · Components     │
+                  │  Cart · Checkout        │
+                  └────────────┬────────────┘
+                               │
+                         HTTP / REST API
+                               │
+                  ┌────────────▼────────────┐
+                  │     Express Backend    │
+                  │                         │
+                  │  Routes                 │
+                  │  Controllers            │
+                  │  Services               │
+                  │  Validation & Security  │
+                  └────────────┬────────────┘
+                               │
+                         Drizzle ORM
+                               │
+                  ┌────────────▼────────────┐
+                  │       SQLite DB         │
+                  │                         │
+                  │  Products               │
+                  │  Orders                 │
+                  │  Order Items            │
+                  └─────────────────────────┘
 ```
 
 ---
 
-## Folder Structure
+## 🗂️ Project Structure
 
 ```text
 student-ecommerce/
-├── client/                     # React + TypeScript + Vite frontend
+│
+├── client/
 │   ├── src/
 │   │   ├── components/
-│   │   │   ├── layout/         # Navbar, Footer, Layout
-│   │   │   ├── products/       # ProductCard, ProductImage, QuantitySelector
-│   │   │   └── ui/             # Button, Badge, Skeleton, EmptyState, ErrorState, Toast
-│   │   ├── context/            # CartContext, ToastContext
-│   │   ├── hooks/              # useCart, useToast
-│   │   ├── pages/              # Home, Products, ProductDetail, Cart, Checkout, OrderConfirmation
-│   │   ├── services/           # api.ts, cartService.ts, catalogConstants.ts
-│   │   ├── tests/              # Vitest + React Testing Library test suites
-│   │   ├── types/              # Shared TypeScript interfaces
-│   │   └── utils/              # currency.ts (INR), validation.ts
-│   ├── .env.example
-│   ├── package.json
-│   ├── vite.config.ts
-│   └── vitest.config.ts
-├── server/                     # Node.js + Express + SQLite backend
-│   ├── drizzle/                # Generated SQL migrations
-│   ├── data/                   # Local SQLite database (gitignored)
+│   │   ├── context/
+│   │   ├── hooks/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   ├── tests/
+│   │   ├── types/
+│   │   └── utils/
+│   └── package.json
+│
+├── server/
+│   ├── drizzle/
+│   ├── data/
 │   ├── src/
-│   │   ├── config/             # env.ts, database.ts (SQLite + PRAGMA foreign_keys = ON)
-│   │   ├── controllers/        # healthController, productController, orderController
-│   │   ├── db/                 # migrate.ts, seed.ts, init.ts
-│   │   ├── middleware/         # validateRequest, notFound, errorHandler
-│   │   ├── models/             # Drizzle schema.ts + TypeScript types
-│   │   ├── routes/             # healthRoutes, productRoutes, orderRoutes
-│   │   ├── services/           # productService, orderService, mockProducts
-│   │   ├── tests/              # Vitest + Supertest API & DB tests
-│   │   ├── app.ts              # Express app factory (imported by Supertest & server.ts)
-│   │   └── server.ts           # HTTP server entrypoint
-│   ├── .env.example
-│   ├── drizzle.config.ts
-│   ├── eslint.config.mjs
-│   ├── package.json
-│   └── vitest.config.ts
-├── docs/                       # Detailed architecture, DB, API, QA, and viva docs
-├── .env.example
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── db/
+│   │   ├── middleware/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   ├── services/
+│   │   ├── tests/
+│   │   ├── app.ts
+│   │   └── server.ts
+│   └── package.json
+│
+├── docs/
 ├── .gitignore
 └── README.md
 ```
 
 ---
 
-## Database Schema
-
-SQLite database stored locally at `server/data/novamart.db` with `PRAGMA foreign_keys = ON`:
-
-- **`products`**: `id` (PK), `name`, `description`, `price`, `image`, `category` (CHECK constraint), `rating`, `stock` (`>= 0`), `featured`, `trending`, `new_arrival`, `created_at`, `updated_at`.
-- **`orders`**: `id` (PK), `order_id` (UNIQUE), `idempotency_key` (UNIQUE), customer details (`customer_name`, `customer_email`, `customer_phone`, `delivery_address`, `city`, `state`, `pincode`), `subtotal`, `shipping_fee`, `total`, `status`, `payment_method`, `created_at`, `updated_at`.
-- **`order_items`**: `id` (PK), `order_id` (FK -> `orders.order_id ON DELETE CASCADE`), `product_id` (FK -> `products.id ON DELETE RESTRICT`), `product_name`, `product_image`, `unit_price`, `quantity` (`>= 1`), `line_total`.
-
-See [docs/database-schema.md](docs/database-schema.md) for complete constraints and ERD details.
-
----
-
-## API Endpoints
-
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| `GET` | `/api/health` | Check API health and SQLite connectivity |
-| `GET` | `/api/products` | List products with optional `search`, `category`, `sort` |
-| `GET` | `/api/products/:id` | Get single product details by ID |
-| `POST` | `/api/orders` | Validate customer + items, compute server totals, decrement stock, save order |
-| `GET` | `/api/orders/:id` | Retrieve persisted order summary by `orderId` |
-
-See [docs/api-documentation.md](docs/api-documentation.md) for full request/response examples and error codes.
-
----
-
-## Installation & Setup
+## ⚙️ Getting Started
 
 ### Prerequisites
-- Node.js (v20+ recommended; verified on v26.5.0)
-- npm (verified on 11.11.1)
+
+- Node.js v20+
+- npm
 - Git
 
-### 1. Install Dependencies
+### 1. Clone the Repository
 
 ```bash
-# Install backend dependencies
+git clone https://github.com/Gunam2101/Nova-Mart.git
+cd Nova-Mart
+```
+
+### 2. Install Backend Dependencies
+
+```bash
 cd server
 npm install
+```
 
-# Install frontend dependencies
+### 3. Install Frontend Dependencies
+
+```bash
 cd ../client
 npm install
 ```
 
-### 2. Environment Setup (Optional)
-
-Both `client/` and `server/` work out of the box for local development using defaults (`PORT=5000`, `SQLITE_DB_PATH=./data/novamart.db`, and Vite's `/api` proxy). To customize:
+### 4. Initialize the Database
 
 ```bash
-# Backend environment (optional)
-cp server/.env.example server/.env
-
-# Frontend environment (optional)
-cp client/.env.example client/.env
-```
-
-### 3. Initialize SQLite Database & Seed Products
-
-```bash
-cd server
+cd ../server
 npm run db:init
 ```
 
-This applies Drizzle SQL migrations (`server/drizzle/`) to `server/data/novamart.db` and seeds the 12 NOVA MART products idempotently (safe to run multiple times without creating duplicates).
+This initializes the SQLite database and seeds the product catalog.
 
----
+### 5. Start the Backend
 
-## Running the Application
-
-Open two terminals:
-
-**Terminal 1 — Backend Server (`http://localhost:5000`)**
 ```bash
 cd server
 npm run dev
 ```
 
-**Terminal 2 — Frontend App (`http://localhost:5173`)**
+Backend: `http://localhost:5000`
+
+### 6. Start the Frontend
+
+Open another terminal:
+
 ```bash
 cd client
 npm run dev
 ```
 
-Open `http://localhost:5173` in your browser.
+Frontend: `http://localhost:5173`
 
 ---
 
-## Running Automated Tests
+## 🧪 Testing
 
-**Backend Tests (Vitest + Supertest using an isolated temporary SQLite DB)**
+### Backend
+
 ```bash
 cd server
-npm run test            # Run 19 API & DB tests
-npm run test:coverage   # Run tests with V8 coverage report
-npm run lint            # Run ESLint
-npm run build           # Compile TypeScript to dist/
+npm run test
+npm run test:coverage
+npm run lint
+npm run build
 ```
 
-**Frontend Tests (Vitest + React Testing Library)**
+### Frontend
+
 ```bash
 cd client
-npm run test            # Run 28 unit & integration tests
-npm run test:coverage   # Run tests with V8 coverage report
-npm run lint            # Run oxlint
-npm run build           # Run TypeScript check + Vite production build
+npm run test
+npm run test:coverage
+npm run lint
+npm run build
 ```
 
 ---
 
-## Screenshots
+## 🔌 API Endpoints
 
-Screenshots can be captured locally while running `npm run dev` on both servers (`http://localhost:5173`):
-- Homepage (`/`), Product Catalog (`/products`), Product Detail (`/products/nm-elec-01`), Shopping Cart (`/cart`), Checkout (`/checkout`), and Order Confirmation (`/order-confirmation/:orderId`).
-- Responsive views verified at Desktop (`1280×800`), Tablet (`768×1024`), and Mobile (`375×812`).
-
----
-
-## Known Limitations & Future Enhancements
-
-**Current Limitations (MVP Scope)**
-- Mock payment & simulated pan-India delivery only (no real payment gateway).
-- Guest checkout only (no user authentication or account order history).
-- No admin dashboard UI for adding/editing products (seeded via `src/db/seed.ts`).
-
-**Future Enhancements**
-- Customer authentication (JWT / session cookies) and personal order history page.
-- Admin inventory management panel.
-- Product image uploads and pagination for larger catalogs.
-- Integration with a sandbox payment provider (e.g., Razorpay Test Mode).
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/health` | API health check |
+| GET | `/api/products` | Retrieve products |
+| GET | `/api/products/:id` | Retrieve product details |
+| POST | `/api/orders` | Create a new order |
+| GET | `/api/orders/:id` | Retrieve order details |
 
 ---
 
-## Additional Documentation
+## 🔒 Security & Data Integrity
+
+- Server-side product price verification.
+- Backend checkout input validation.
+- Atomic SQLite transactions.
+- Stock availability validation.
+- Duplicate order submission protection.
+- Helmet security headers.
+- CORS configuration.
+- Environment-based configuration.
+- Centralized error handling.
+
+---
+
+## 🔮 Future Enhancements
+
+- Customer authentication and user profiles.
+- Admin dashboard for inventory management.
+- Product image upload functionality.
+- Product pagination.
+- Real payment gateway integration.
+- Customer order history.
+
+---
+
+## 📚 Documentation
+
+Detailed technical documentation is available in the `docs/` directory:
 
 - [Architecture Documentation](docs/architecture.md)
 - [Database Schema](docs/database-schema.md)
@@ -273,4 +315,30 @@ Screenshots can be captured locally while running `npm run dev` on both servers 
 - [Testing Report](docs/testing-report.md)
 - [Bug Fixing Report](docs/bug-fixing-report.md)
 - [AI Usage Log](docs/ai-usage-log.md)
-- [Demo Sequence & Technical Viva Guide](docs/demo-and-viva-guide.md)
+- [Demo & Technical Viva Guide](docs/demo-and-viva-guide.md)
+
+---
+
+## 👨‍💻 Developer
+
+<p align="center">
+  <b>Guna M</b>
+  <br />
+  B.Tech — Artificial Intelligence & Data Science
+  <br />
+  Bannari Amman Institute of Technology
+</p>
+
+<p align="center">
+  <a href="https://github.com/Gunam2101">
+    <img src="https://img.shields.io/badge/GitHub-Gunam2101-181717?style=for-the-badge&logo=github" />
+  </a>
+</p>
+
+---
+
+<p align="center">
+  <b>⭐ If you find this project interesting, consider giving it a star!</b>
+  <br />
+  Built with ❤️ using React, TypeScript, Node.js, and SQLite.
+</p>
